@@ -12,7 +12,7 @@
     "url": "https://github.com/sponsors/dmonad"
   },
   "scripts": {
-    "clean": "rm -rf dist",
+    "clean": "rd /s /q dist || true",
     "test": "NODE_ENV=development node ./tests/index.js --repetition-time 50",
     "test-extensive": "node ./tests/index.js --production --repetition-time 10000",
     "dist": "npm run clean && rollup -c && tsc --skipLibCheck",
@@ -42,6 +42,12 @@
       "module": "./tests/testHelper.js",
       "require": "./dist/testHelper.cjs",
       "import": "./tests/testHelper.js"
+    },
+    "./whiteboard": {
+      "types": "./dist/src/whiteboard/index.d.ts",
+      "module": "./src/whiteboard/index.js",
+      "require": "./dist/whiteboard.cjs",
+      "import": "./src/whiteboard/index.js"
     },
     "./package.json": "./package.json"
   },

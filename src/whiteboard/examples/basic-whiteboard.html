@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yjs Whiteboard Example</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #whiteboard-container {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #toolbar {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            margin: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        input[type="color"] {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar">
+        <button id="add-rect">Add Rectangle</button>
+        <button id="add-circle">Add Circle</button>
+        <button id="add-picture">Add Picture</button>
+        <input type="color" id="stroke-color" value="#000000">
+        <input type="color" id="fill-color" value="#ffffff">
+    </div>
+    <div id="whiteboard-container"></div>
+
+    <script type="module">
+        import { Doc } from '../../utils/Doc.js';
+        import { WhiteboardCanvas } from '../frontend/WhiteboardCanvas.js';
+        import { YWhiteboard } from '../types/YWhiteboard.js';
+
+        // 创建Ydoc
+        const yDoc = new Doc();
+        
+        // 创建白板
+        const yWhiteboard = yDoc.getMap('whiteboard');
+        yWhiteboard.set('width', window.innerWidth);
+        yWhiteboard.set('height', window.innerHeight);
+        yWhiteboard.set('background', '#f0f0f0');
+        yWhiteboard.set('layers', yDoc.getArray('layers'));
+
+        // 获取容器
+        const container = document.getElementById('whiteboard-container');
+        
+        // 创建白板画布
+        const canvas = new WhiteboardCanvas(container, yWhiteboard, yDoc);
+
+        // 工具栏事件
+        document.getElementById('add-rect').addEventListener('click', () => {
+            const rect = yWhiteboard.createShape('rect', {
+                x: Math.random() * (window.innerWidth - 100),
+                y: Math.random() * (window.innerHeight - 100),
+                width: 100,
+                height: 100,
+                strokeColor: document.getElementById('stroke-color').value,
+                fillColor: document.getElementById('fill-color').value
+            });
+            const layers = yWhiteboard.layers;
+            if (layers.length === 0) {
+                yWhiteboard.addLayer('Default Layer');
+            }
+            layers.get(0).addElement(rect);
+        });
+
+        document.getElementById('add-circle').addEventListener('click', () => {
+            const circle = yWhiteboard.createShape('circle', {
+                x: Math.random() * (window.innerWidth - 100),
+                y: Math.random() * (window.innerHeight - 100),
+                width: 100,
+                height: 100,
+                strokeColor: document.getElementById('stroke-color').value,
+                fillColor: document.getElementById('fill-color').value
+            });
+            const layers = yWhiteboard.layers;
+            if (layers.length === 0) {
+                yWhiteboard.addLayer('Default Layer');
+            }
+            layers.get(0).addElement(circle);
+        });
+
+        document.getElementById('add-picture').addEventListener('click', () => {
+            const picture = yWhiteboard.createPicture({
+                x: Math.random() * (window.innerWidth - 200),
+                y: Math.random() * (window.innerHeight - 200),
+                width: 200,
+                height: 200,
+                src: 'https://via.placeholder.com/200',
+                alt: 'Placeholder Image'
+            });
+            const layers = yWhiteboard.layers;
+            if (layers.length === 0) {
+                yWhiteboard.addLayer('Default Layer');
+            }
+            layers.get(0).addElement(picture);
+        });
+
+        // 响应窗口大小变化
+        window.addEventListener('resize', () => {
+            yWhiteboard.width = window.innerWidth;
+            yWhiteboard.height = window.innerHeight;
+            canvas.canvas.width = window.innerWidth;
+            canvas.canvas.height = window.innerHeight;
+            canvas.render();
+        });
+
+        // 模拟实时协作
+        setInterval(() => {
+            // 模拟其他用户添加随机图形
+            const randomUser = 'user-' + Math.floor(Math.random() * 10);
+            const rect = yWhiteboard.createShape('rect', {
+                x: Math.random() * (window.innerWidth - 50),
+                y: Math.random() * (window.innerHeight - 50),
+                width: 50,
+                height: 50,
+                strokeColor: `#${Math.floor(Math.random()*16777215).toString(16)}`,
+                fillColor: `#${Math.floor(Math.random()*16777215).toString(16)}`,
+                opacity: 0.8
+            });
+            const layers = yWhiteboard.layers;
+            if (layers.length === 0) {
+                yWhiteboard.addLayer('Default Layer');
+            }
+            layers.get(0).addElement(rect);
+        }, 2000);
+    </script>
+</body>
+</html>
