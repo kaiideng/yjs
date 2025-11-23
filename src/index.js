@@ -10,6 +10,7 @@ export {
   YXmlHook as XmlHook,
   YXmlElement as XmlElement,
   YXmlFragment as XmlFragment,
+  YWhiteboard as Whiteboard,
   YEvent,
   Item,
   AbstractStruct,

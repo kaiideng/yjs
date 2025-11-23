@@ -5,7 +5,8 @@
  *   | import('../types/YXmlFragment.js').YXmlFragment<any,any>
  *   | import('../types/YXmlElement.js').YXmlElement<any,any>
  *   | import('../types/YXmlHook.js').YXmlHook
- *   | import('../types/YXmlText.js').YXmlText} YValueType
+ *   | import('../types/YXmlText.js').YXmlText
+ *   | import('../types/YWhiteboard.js').YWhiteboard<any>} YValueType
  */
 
 /**
