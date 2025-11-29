@@ -5,6 +5,7 @@ export {
   Transaction,
   YArray as Array,
   YMap as Map,
+  YWhiteboard as Whiteboard,
   YText as Text,
   YXmlText as XmlText,
   YXmlHook as XmlHook,
