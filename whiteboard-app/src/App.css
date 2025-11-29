@@ -1,0 +1,16 @@
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background-color: #f5f5f5;
+}
+
+.loading {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  color: #666;
+}

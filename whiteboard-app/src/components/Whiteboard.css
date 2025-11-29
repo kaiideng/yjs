@@ -1,0 +1,15 @@
+.whiteboard {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+#whiteboard-canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+#whiteboard-canvas.select-mode {
+  cursor: default;
+}
