@@ -27,6 +27,7 @@ export * from './types/YXmlFragment.js'
 export * from './types/YXmlElement.js'
 export * from './types/YXmlHook.js'
 export * from './types/YXmlText.js'
+export * from './types/YWhiteboard.js'
 
 export * from './structs/AbstractStruct.js'
 export * from './structs/GC.js'

@@ -6,6 +6,7 @@ import {
   readYXmlFragment,
   readYXmlHook,
   readYXmlText,
+  readYWhiteboard,
   UpdateDecoderV1, UpdateDecoderV2, UpdateEncoderV1, UpdateEncoderV2, Transaction, Item // eslint-disable-line
 } from '../internals.js'
 
@@ -26,7 +27,8 @@ export const typeRefs = [
   readYXmlElement,
   readYXmlFragment,
   readYXmlHook,
-  readYXmlText
+  readYXmlText,
+  readYWhiteboard
 ]
 
 export const YArrayRefID = 0
@@ -36,6 +38,7 @@ export const YXmlElementRefID = 3
 export const YXmlFragmentRefID = 4
 export const YXmlHookRefID = 5
 export const YXmlTextRefID = 6
+export const YWhiteboardRefID = 7
 
 /**
  * @private
